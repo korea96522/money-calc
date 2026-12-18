@@ -85,6 +85,9 @@
 
   function calcInsurance(year, monthlyTaxable, opt) {
     var r = YEARS[year];
+    if (monthlyTaxable <= 0) {
+      return { pension: 0, health: 0, ltc: 0, employment: 0, total: 0, empRate: r.employmentEmployee, empAltApplied: false, pensionBase: 0 };
+    }
     var base = clamp(monthlyTaxable, r.pensionFloor, r.pensionCap);
     var pension = floor10(base * r.pensionEmployee);
     var health = floor10(monthlyTaxable * r.healthRate / 2);
